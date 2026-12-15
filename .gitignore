@@ -1,0 +1,22 @@
+# Confidential data: block every PDF and spreadsheet by default
+*.pdf
+*.PDF
+*.xls
+*.xlsx
+*.csv
+*.doc
+*.docx
+data/
+output/
+
+# Only fictional samples may be published
+!samples/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets
+.env
