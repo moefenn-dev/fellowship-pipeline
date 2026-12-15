@@ -4,7 +4,7 @@
 
 A Python tool that reads fellowship nomination forms (PDF) and transcribes them into a structured Excel workbook.
 
-> **Status: in progress.** See the roadmap below for what is done.
+> **Status: in progress.**
 
 ## Background
 
@@ -24,19 +24,6 @@ Real nomination forms contain confidential personal data. None are included here
 
 One Excel workbook with a main sheet (one row per candidate) and separate sheets for the sections that repeat: languages, education, residence abroad and employment. A candidate ID links the sheets.
 
-## Roadmap
-
-- [x] 1. Project scope and privacy rules
-- [ ] 2. Excel column definitions
-- [ ] 3. Sample form and fictional candidates
-- [ ] 4. Extraction: identity and contact details
-- [ ] 5. Extraction: open questions
-- [ ] 6. Extraction: education, residence abroad, employment
-- [ ] 7. Extraction: language checkboxes
-- [ ] 8. Cleaning and validation, with an error report
-- [ ] 9. Excel export and batch processing
-- [ ] 10. Test on 1,000 fictional forms and final documentation
-
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -47,7 +34,7 @@ My internship with the IGF was a fulfilling experience. Thank you to the team fo
 
 Un outil Python qui lit des formulaires de candidature à des bourses (*fellowships*) en PDF et les transcrit dans un classeur Excel structuré.
 
-> **Statut : en cours.** La feuille de route ci-dessous indique ce qui est terminé.
+> **Statut : en cours.**
 
 ### Contexte
 
@@ -67,19 +54,6 @@ Les vrais formulaires contiennent des données personnelles confidentielles. Auc
 
 Un classeur Excel avec une feuille principale (une ligne par candidat) et des feuilles séparées pour les rubriques répétitives : langues, études, séjours à l'étranger et emplois. Un identifiant candidat relie les feuilles.
 
-### Feuille de route
-
-- [x] 1. Périmètre du projet et règles de confidentialité
-- [ ] 2. Définition des colonnes Excel
-- [ ] 3. Formulaire d'exemple et candidats fictifs
-- [ ] 4. Extraction : identité et coordonnées
-- [ ] 5. Extraction : questions ouvertes
-- [ ] 6. Extraction : études, séjours à l'étranger, emplois
-- [ ] 7. Extraction : cases à cocher des langues
-- [ ] 8. Nettoyage et validation, avec un rapport d'erreurs
-- [ ] 9. Export Excel et traitement par lots
-- [ ] 10. Test sur 1 000 formulaires fictifs et documentation finale
-
 ### Remerciements
 
-Mon stage à l'IGF a été une expérience enrichissante. Merci à l'équipe pour tout ce que j'ai appris, et merci à mon ami·e et collègue de stage.
+Mon stage à l'IGF a été une expérience enrichissante. Merci à l'équipe pour tout ce que j'ai appris, et merci à mon ami et collègue de stage.
