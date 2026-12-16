@@ -24,6 +24,13 @@ Real nomination forms contain confidential personal data. None are included here
 
 One Excel workbook with a main sheet (one row per candidate) and separate sheets for the sections that repeat: languages, education, residence abroad and employment. A candidate ID links the sheets.
 
+The columns are defined in [`columns.py`](columns.py). To create an empty workbook with all the sheets and column titles:
+
+```
+pip install -r requirements.txt
+python columns.py
+```
+
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -53,6 +60,13 @@ Les vrais formulaires contiennent des données personnelles confidentielles. Auc
 ### Résultat prévu
 
 Un classeur Excel avec une feuille principale (une ligne par candidat) et des feuilles séparées pour les rubriques répétitives : langues, études, séjours à l'étranger et emplois. Un identifiant candidat relie les feuilles.
+
+Les colonnes sont définies dans [`columns.py`](columns.py). Pour créer un classeur vide avec toutes les feuilles et les titres de colonnes :
+
+```
+pip install -r requirements.txt
+python columns.py
+```
 
 ### Remerciements
 
