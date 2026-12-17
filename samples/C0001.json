@@ -1,0 +1,115 @@
+{
+  "Candidates": {
+    "Candidate ID": "C0001",
+    "Family Name": "Rahman",
+    "First Name": "Sofia",
+    "Date of Birth": "07.12.1982",
+    "Place of Birth": "Rabat, Morocco",
+    "Nationality": "Moroccan",
+    "Marital Status": "Single",
+    "Sex": "Female",
+    "Permanent Address": "12 Station Street, Rabat, Morocco",
+    "Permanent Telephone": "+212 891 403445",
+    "Present Address": "21 Station Street, Agadir, Morocco",
+    "Present Telephone": "+212 987 205907",
+    "Mobile Phone": "+212 384 575435",
+    "Email": "sofia.rahman82@example.com",
+    "Office Telephone": "",
+    "Office Fax": "",
+    "Emergency Contact": "Ravi Rahman, Mobile: +212 723 765822",
+    "Mother Tongue": "Arabic",
+    "Memberships and Activities": "None",
+    "Publications": "1. Digital Inclusion: a policy review, 2019\n2. Youth and the Internet in Morocco, 2023",
+    "Preferred Field of Study": "Digital Inclusion",
+    "Practical Use of Experience": "After the fellowship, I plan to share what I learn about digital inclusion with colleagues in Morocco. I want to help organise national discussions and contribute to policy recommendations.",
+    "Preferred Countries": "1. Vienna, Austria\n2. New York, United States\n3. Bangkok, Thailand",
+    "Regions Objected To": "No",
+    "Earliest Start Date": "Immediately after selection",
+    "Unavailable Periods": "No specific period",
+    "Previous Fellowships": "National scholarship for my studies in Morocco",
+    "Date Signed": "09.03.2026",
+    "Source File": "C0001.pdf"
+  },
+  "Languages": [
+    {
+      "Candidate ID": "C0001",
+      "Language": "Arabic",
+      "Read": "Excellent",
+      "Write": "Excellent",
+      "Speak": "Excellent",
+      "Understand": "Excellent"
+    },
+    {
+      "Candidate ID": "C0001",
+      "Language": "Chinese",
+      "Read": "Slight",
+      "Write": "Good",
+      "Speak": "Excellent",
+      "Understand": "Excellent"
+    },
+    {
+      "Candidate ID": "C0001",
+      "Language": "Russian",
+      "Read": "Excellent",
+      "Write": "Excellent",
+      "Speak": "Excellent",
+      "Understand": "Slight"
+    },
+    {
+      "Candidate ID": "C0001",
+      "Language": "English",
+      "Read": "Slight",
+      "Write": "Excellent",
+      "Speak": "Slight",
+      "Understand": "Excellent"
+    }
+  ],
+  "Education": [
+    {
+      "Candidate ID": "C0001",
+      "Institution": "Agadir School of Public Policy",
+      "From": "09/2007",
+      "To": "06/2009",
+      "Degree": "Doctor of Philosophy",
+      "Main Course of Study": "Communication Studies"
+    },
+    {
+      "Candidate ID": "C0001",
+      "Institution": "National University of Fes",
+      "From": "09/2003",
+      "To": "06/2007",
+      "Degree": "Master",
+      "Main Course of Study": "Public Administration"
+    },
+    {
+      "Candidate ID": "C0001",
+      "Institution": "Rabat School of Public Policy",
+      "From": "09/2000",
+      "To": "06/2003",
+      "Degree": "Master of Science",
+      "Main Course of Study": "Information Systems"
+    }
+  ],
+  "Residence Abroad": [
+    {
+      "Candidate ID": "C0001",
+      "Year": "2004-2005",
+      "Country": "Mexico, Merida",
+      "Length of Stay": "1 year"
+    }
+  ],
+  "Employment": [
+    {
+      "Candidate ID": "C0001",
+      "From": "07/2012",
+      "To": "Present",
+      "Post Title": "Programme Manager",
+      "Employer": "Ministry of Digital Affairs",
+      "Type of Business": "Government",
+      "Employer Address": "45 Main Avenue, Agadir, Morocco",
+      "Supervisor": "Omar Reyes",
+      "Duty Station": "Morocco",
+      "Duties": "1. Draft policy briefs on digital inclusion.\n2. Organise workshops and training sessions.\n3. Review draft laws and regulations."
+    }
+  ]
+}

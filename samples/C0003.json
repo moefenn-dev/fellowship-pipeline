@@ -1,0 +1,132 @@
+{
+  "Candidates": {
+    "Candidate ID": "C0003",
+    "Family Name": "Silva",
+    "First Name": "Tariq",
+    "Date of Birth": "24.06.1982",
+    "Place of Birth": "Cartagena, Colombia",
+    "Nationality": "Colombian",
+    "Marital Status": "Single",
+    "Sex": "Male",
+    "Permanent Address": "64 Station Street, Cartagena, Colombia",
+    "Permanent Telephone": "+57 294 662336",
+    "Present Address": "115 River Street, Medellin, Colombia",
+    "Present Telephone": "+57 532 292401",
+    "Mobile Phone": "+57 573 361941",
+    "Email": "tariq.silva10@example.com",
+    "Office Telephone": "",
+    "Office Fax": "+57 151 783823",
+    "Emergency Contact": "Priya Silva, Mobile: +57 871 989921",
+    "Mother Tongue": "Spanish",
+    "Memberships and Activities": "None",
+    "Publications": "None",
+    "Preferred Field of Study": "Digital Inclusion",
+    "Practical Use of Experience": "After the fellowship, I plan to share what I learn about digital inclusion with colleagues in Colombia. I want to help organise national discussions and contribute to policy recommendations.",
+    "Preferred Countries": "1. Geneva, Switzerland\n2. New York, United States\n3. Nairobi, Kenya",
+    "Regions Objected To": "No objection",
+    "Earliest Start Date": "01/03/2027",
+    "Unavailable Periods": "No specific period",
+    "Previous Fellowships": "None",
+    "Date Signed": "28.02.2026",
+    "Source File": "C0003.pdf"
+  },
+  "Languages": [
+    {
+      "Candidate ID": "C0003",
+      "Language": "Spanish",
+      "Read": "Excellent",
+      "Write": "Excellent",
+      "Speak": "Excellent",
+      "Understand": "Excellent"
+    },
+    {
+      "Candidate ID": "C0003",
+      "Language": "Arabic",
+      "Read": "Excellent",
+      "Write": "Excellent",
+      "Speak": "Slight",
+      "Understand": "Good"
+    },
+    {
+      "Candidate ID": "C0003",
+      "Language": "English",
+      "Read": "Slight",
+      "Write": "Excellent",
+      "Speak": "Good",
+      "Understand": "Slight"
+    },
+    {
+      "Candidate ID": "C0003",
+      "Language": "Russian",
+      "Read": "Slight",
+      "Write": "Good",
+      "Speak": "Excellent",
+      "Understand": "Slight"
+    }
+  ],
+  "Education": [
+    {
+      "Candidate ID": "C0003",
+      "Institution": "Medellin Institute of Technology",
+      "From": "09/2008",
+      "To": "06/2010",
+      "Degree": "Master",
+      "Main Course of Study": "Public Administration"
+    },
+    {
+      "Candidate ID": "C0003",
+      "Institution": "Cali School of Public Policy",
+      "From": "09/2004",
+      "To": "06/2008",
+      "Degree": "Bachelor of Laws",
+      "Main Course of Study": "Law"
+    },
+    {
+      "Candidate ID": "C0003",
+      "Institution": "University of Cali",
+      "From": "09/2000",
+      "To": "06/2004",
+      "Degree": "Bachelor of Arts",
+      "Main Course of Study": "Political Science"
+    }
+  ],
+  "Residence Abroad": [],
+  "Employment": [
+    {
+      "Candidate ID": "C0003",
+      "From": "10/2010",
+      "To": "Present",
+      "Post Title": "Legal Adviser",
+      "Employer": "Bright Networks Ltd",
+      "Type of Business": "Telecommunications",
+      "Employer Address": "76 Main Avenue, Medellin, Colombia",
+      "Supervisor": "Priya Silva",
+      "Duty Station": "Colombia",
+      "Duties": "1. Draft policy briefs on digital inclusion."
+    },
+    {
+      "Candidate ID": "C0003",
+      "From": "06/2009",
+      "To": "09/2010",
+      "Post Title": "Legal Adviser",
+      "Employer": "Ministry of Digital Affairs",
+      "Type of Business": "Government",
+      "Employer Address": "36 Main Avenue, Cartagena, Colombia",
+      "Supervisor": "Diego Mensah",
+      "Duty Station": "Colombia",
+      "Duties": "1. Represent the organisation at regional meetings.\n2. Review draft laws and regulations.\n3. Organise workshops and training sessions."
+    },
+    {
+      "Candidate ID": "C0003",
+      "From": "08/2007",
+      "To": "05/2009",
+      "Post Title": "Legal Adviser",
+      "Employer": "City Data Lab",
+      "Type of Business": "Research",
+      "Employer Address": "13 Main Avenue, Medellin, Colombia",
+      "Supervisor": "Kofi Benali",
+      "Duty Station": "Colombia",
+      "Duties": "1. Organise workshops and training sessions.\n2. Draft policy briefs on digital inclusion."
+    }
+  ]
+}

@@ -31,6 +31,15 @@ pip install -r requirements.txt
 python columns.py
 ```
 
+## Sample forms
+
+The [`samples`](samples) folder holds three sample forms with fictional candidates. Each PDF has a JSON file with the values it contains, which will be used to check the extraction. [`samples.py`](samples.py) creates them, and can also create a large batch for testing:
+
+```
+python samples.py              # 3 forms in samples/
+python samples.py 1000 data    # 1,000 forms in data/, which is not published
+```
+
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -66,6 +75,15 @@ Les colonnes sont définies dans [`columns.py`](columns.py). Pour créer un clas
 ```
 pip install -r requirements.txt
 python columns.py
+```
+
+### Formulaires d'exemple
+
+Le dossier [`samples`](samples) contient trois formulaires d'exemple avec des candidats fictifs. Chaque PDF est accompagné d'un fichier JSON avec les valeurs qu'il contient, qui servira à vérifier l'extraction. [`samples.py`](samples.py) les crée, et peut aussi créer un grand lot pour les tests :
+
+```
+python samples.py              # 3 formulaires dans samples/
+python samples.py 1000 data    # 1 000 formulaires dans data/, qui n'est pas publié
 ```
 
 ### Remerciements
