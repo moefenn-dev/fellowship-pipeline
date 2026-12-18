@@ -40,6 +40,17 @@ python samples.py              # 3 forms in samples/
 python samples.py 1000 data    # 1,000 forms in data/, which is not published
 ```
 
+## Extraction
+
+[`extract.py`](extract.py) reads a form and finds the answers using the printed labels, such as "4. Nationality". It currently extracts sections 1 to 11: identity and contact details.
+
+```
+python extract.py samples/C0001.pdf
+python -m pytest
+```
+
+The tests compare the extracted values with the expected values in the JSON files.
+
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -85,6 +96,17 @@ Le dossier [`samples`](samples) contient trois formulaires d'exemple avec des ca
 python samples.py              # 3 formulaires dans samples/
 python samples.py 1000 data    # 1 000 formulaires dans data/, qui n'est pas publié
 ```
+
+### Extraction
+
+[`extract.py`](extract.py) lit un formulaire et trouve les réponses grâce aux intitulés imprimés, comme « 4. Nationality ». Pour l'instant, il extrait les rubriques 1 à 11 : identité et coordonnées.
+
+```
+python extract.py samples/C0001.pdf
+python -m pytest
+```
+
+Les tests comparent les valeurs extraites avec les valeurs attendues des fichiers JSON.
 
 ### Remerciements
 
