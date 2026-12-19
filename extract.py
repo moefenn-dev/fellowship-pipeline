@@ -32,20 +32,66 @@ IDENTITY_LABELS = [
 ]
 
 
+# Labels of sections 15, 16 and 18 to 25. Section 17 (employment) sits in between:
+# its title marks the end of section 16.
+OPEN_QUESTION_LABELS = [
+    ("Memberships and Activities",
+     "15. Membership in professional societies and activities in civic, public or international affairs"),
+    ("Publications", "16. Significant publications you have written"),
+    (None, "17. EMPLOYMENT RECORD"),
+    ("Preferred Field of Study", "18. Preferred field of study"),
+    ("Practical Use of Experience", "19. Practical use you will make of your experience after the fellowship"),
+    ("Preferred Countries", "20. Preferred country (ies) of destination"),
+    ("Regions Objected To", "21. Would you object to serving in any region of the world? If so, indicate which"),
+    ("Earliest Start Date", "22. Earliest date you could start if awarded a fellowship"),
+    ("Unavailable Periods",
+     "23. Is there any specific period you cannot be absent from your employment and/or home country?"),
+    ("Previous Fellowships", "24. Fellowships or scholarships previously awarded, now held or applied for"),
+    (None, "25. I certify"),
+    ("Date Signed", "DATE (day, month, year)"),
+    (None, "SIGNATURE OF CANDIDATE"),
+]
+
+
 def clean(text):
     """Put the text on one line, with single spaces."""
     return " ".join(text.split())
 
 
+FOOTER_HEIGHT = 35  # points at the bottom of each page, ignored (page numbers)
+
+
+def inside(obj, bbox):
+    x0, top, x1, bottom = bbox
+    return x0 <= obj["x0"] and obj["x1"] <= x1 and top <= obj["top"] and obj["bottom"] <= bottom
+
+
+def read_page(page):
+    """Return (position, text) pieces for one page, from top to bottom."""
+    page = page.within_bbox((0, 0, page.width, page.height - FOOTER_HEIGHT))
+    tables = page.find_tables()
+    pieces = []
+
+    # Tables: one piece per table, its boxes in reading order
+    for table in tables:
+        boxes = [box for row in table.extract() for box in row if box]  # merged boxes come back as None
+        pieces.append((table.bbox[1], " ".join(boxes)))
+
+    # Text outside the tables. pdfplumber skips tables made of a single box,
+    # such as a section left alone at the bottom of a page.
+    rest = page.filter(lambda obj: obj["object_type"] != "char"
+                       or not any(inside(obj, table.bbox) for table in tables))
+    for line in rest.extract_text_lines():
+        pieces.append((line["top"], line["text"]))
+
+    return sorted(pieces, key=lambda piece: piece[0])
+
+
 def read_form(pdf_path):
-    """Return the text of every table box in the form, in reading order, on one line."""
-    boxes = []
+    """Return all the text of the form, in reading order, on one line."""
     with pdfplumber.open(pdf_path) as pdf:
-        for page in pdf.pages:
-            for table in page.extract_tables():
-                for row in table:
-                    boxes.extend(box for box in row if box)  # merged boxes come back as None
-    return clean(" ".join(boxes))
+        pieces = [text for page in pdf.pages for _, text in read_page(page)]
+    return clean(" ".join(pieces))
 
 
 def split_by_labels(text, labels):
@@ -99,12 +145,24 @@ def extract_identity(text):
     return result
 
 
+def restore_lists(text):
+    """Put each item of a numbered list on its own line: '1. A 2. B' -> '1. A\n2. B'."""
+    return re.sub(r" (?=\d{1,2}\. )", "\n", text)
+
+
+def extract_open_questions(text):
+    """Sections 15, 16 and 18 to 25: answers written in the candidate's own words."""
+    answers = split_by_labels(text, [label for _, label in OPEN_QUESTION_LABELS])
+    return {column: restore_lists(answers[label]) for column, label in OPEN_QUESTION_LABELS if column}
+
+
 def extract(pdf_path):
     """Return everything extracted so far from one form."""
     text = read_form(pdf_path)
-    return {"Candidates": {**extract_identity(text), "Source File": Path(pdf_path).name}}
+    candidate = {**extract_identity(text), **extract_open_questions(text), "Source File": Path(pdf_path).name}
+    return {"Candidates": candidate}
 
 
 if __name__ == "__main__":
     for column, value in extract(sys.argv[1])["Candidates"].items():
-        print(f"{column:20} {value}")
+        print(f"{column:28} {value}")

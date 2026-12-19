@@ -5,20 +5,21 @@ from pathlib import Path
 
 import pytest
 
+from columns import SHEETS
 from extract import extract
 
 SAMPLES = sorted(Path("samples").glob("*.pdf"))
-IDENTITY_COLUMNS = [
-    "Family Name", "First Name", "Date of Birth", "Place of Birth", "Nationality",
-    "Marital Status", "Sex", "Permanent Address", "Permanent Telephone", "Present Address",
-    "Present Telephone", "Mobile Phone", "Email", "Office Telephone", "Office Fax",
-    "Emergency Contact", "Source File",
-]
+NOT_EXTRACTED_YET = {"Candidate ID", "Mother Tongue"}
+
+
+def expected_values(pdf):
+    return json.loads(pdf.with_suffix(".json").read_text(encoding="utf-8"))
 
 
 @pytest.mark.parametrize("pdf", SAMPLES, ids=lambda path: path.name)
-def test_identity(pdf):
-    expected = json.loads(pdf.with_suffix(".json").read_text(encoding="utf-8"))["Candidates"]
+def test_candidate_columns(pdf):
+    expected = expected_values(pdf)["Candidates"]
     found = extract(pdf)["Candidates"]
-    for column in IDENTITY_COLUMNS:
-        assert found[column] == expected[column], column
+    assert set(found) == set(SHEETS["Candidates"]) - NOT_EXTRACTED_YET
+    for column, value in found.items():
+        assert value == expected[column], column
