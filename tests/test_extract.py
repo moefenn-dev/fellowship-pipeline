@@ -23,3 +23,11 @@ def test_candidate_columns(pdf):
     assert set(found) == set(SHEETS["Candidates"]) - NOT_EXTRACTED_YET
     for column, value in found.items():
         assert value == expected[column], column
+
+
+@pytest.mark.parametrize("sheet", ["Education", "Residence Abroad", "Employment"])
+@pytest.mark.parametrize("pdf", SAMPLES, ids=lambda path: path.name)
+def test_rows(pdf, sheet):
+    expected = expected_values(pdf)[sheet]
+    found = extract(pdf)[sheet]
+    assert found == expected

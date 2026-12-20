@@ -67,31 +67,35 @@ def inside(obj, bbox):
 
 
 def read_page(page):
-    """Return (position, text) pieces for one page, from top to bottom."""
+    """Return the rows of one page, from top to bottom. A row is a list of box texts."""
     page = page.within_bbox((0, 0, page.width, page.height - FOOTER_HEIGHT))
     tables = page.find_tables()
-    pieces = []
+    pieces = []  # (position on the page, rows)
 
-    # Tables: one piece per table, its boxes in reading order
     for table in tables:
-        boxes = [box for row in table.extract() for box in row if box]  # merged boxes come back as None
-        pieces.append((table.bbox[1], " ".join(boxes)))
+        rows = [[clean(box) for box in row if box] for row in table.extract()]  # merged boxes come back as None
+        pieces.append((table.bbox[1], [row for row in rows if row]))
 
     # Text outside the tables. pdfplumber skips tables made of a single box,
     # such as a section left alone at the bottom of a page.
     rest = page.filter(lambda obj: obj["object_type"] != "char"
                        or not any(inside(obj, table.bbox) for table in tables))
     for line in rest.extract_text_lines():
-        pieces.append((line["top"], line["text"]))
+        pieces.append((line["top"], [[clean(line["text"])]]))
 
-    return sorted(pieces, key=lambda piece: piece[0])
+    pieces.sort(key=lambda piece: piece[0])
+    return [row for _, rows in pieces for row in rows]
 
 
-def read_form(pdf_path):
-    """Return all the text of the form, in reading order, on one line."""
+def read_rows(pdf_path):
+    """Return all the rows of the form, page after page."""
     with pdfplumber.open(pdf_path) as pdf:
-        pieces = [text for page in pdf.pages for _, text in read_page(page)]
-    return clean(" ".join(pieces))
+        return [row for page in pdf.pages for row in read_page(page)]
+
+
+def as_text(rows):
+    """Put all the rows on one line, to search for labels."""
+    return clean(" ".join(box for row in rows for box in row))
 
 
 def split_by_labels(text, labels):
@@ -156,13 +160,73 @@ def extract_open_questions(text):
     return {column: restore_lists(answers[label]) for column, label in OPEN_QUESTION_LABELS if column}
 
 
+def table_rows(rows, header, end):
+    """Return the rows after the row that starts with `header`, until a row that starts with `end`."""
+    start = next(i for i, row in enumerate(rows) if row[0].startswith(header)) + 1
+    stop = next(i for i in range(start, len(rows)) if rows[i][0].startswith(end))
+    return rows[start:stop]
+
+
+def extract_education(rows, candidate_id):
+    """Section 13: one row per degree."""
+    columns = ["Institution", "From", "To", "Degree", "Main Course of Study"]
+    return [{"Candidate ID": candidate_id, **dict(zip(columns, row))}
+            for row in table_rows(rows, "NAME, PLACE AND COUNTRY", "14.")]
+
+
+def extract_residence(rows, candidate_id):
+    """Section 14: one row per stay abroad. A single 'None' box means no stay."""
+    columns = ["Year", "Country", "Length of Stay"]
+    return [{"Candidate ID": candidate_id, **dict(zip(columns, row))}
+            for row in table_rows(rows, "YEAR", "15.") if len(row) == len(columns)]
+
+
+# Labels inside each post of section 17, in order
+POST_LABELS = [
+    ("From", "FROM (MONTH/YEAR):"),
+    ("To", "TO (MONTH/YEAR):"),
+    ("Post Title", "EXACT TITLE OF YOUR POST:"),
+    ("Employer", "NAME OF EMPLOYER:"),
+    ("Type of Business", "TYPE OF BUSINESS:"),
+    ("Employer Address", "ADDRESS OF EMPLOYER:"),
+    ("Supervisor", "NAME OF SUPERVISOR:"),
+    ("Duty Station", "DUTY STATION:"),
+    ("Duties", "DESCRIPTION OF YOUR DUTIES:"),
+]
+
+
+def extract_employment(text, candidate_id):
+    """Section 17: one row per post ("A. PRESENT POST", "B. PREVIOUS POST", ...)."""
+    section = between(text, "17. EMPLOYMENT RECORD", "18. Preferred field of study")
+    posts = re.split(r"\b[A-H]\. (?:PRESENT|PREVIOUS) POST\b", section)[1:]  # [0] is the section title
+    employment = []
+    for post in posts:
+        answers = split_by_labels(post + " END", [label for _, label in POST_LABELS] + ["END"])
+        row = {"Candidate ID": candidate_id}
+        row.update({column: answers[label] for column, label in POST_LABELS})
+        row["Duties"] = restore_lists(row["Duties"])
+        employment.append(row)
+    return employment
+
+
 def extract(pdf_path):
-    """Return everything extracted so far from one form."""
-    text = read_form(pdf_path)
+    """Return everything extracted so far from one form, sheet by sheet."""
+    rows = read_rows(pdf_path)
+    text = as_text(rows)
+    candidate_id = Path(pdf_path).stem  # the file name, until the Excel export numbers the candidates
     candidate = {**extract_identity(text), **extract_open_questions(text), "Source File": Path(pdf_path).name}
-    return {"Candidates": candidate}
+    return {
+        "Candidates": candidate,
+        "Education": extract_education(rows, candidate_id),
+        "Residence Abroad": extract_residence(rows, candidate_id),
+        "Employment": extract_employment(text, candidate_id),
+    }
 
 
 if __name__ == "__main__":
-    for column, value in extract(sys.argv[1])["Candidates"].items():
-        print(f"{column:28} {value}")
+    for sheet, data in extract(sys.argv[1]).items():
+        print(f"\n=== {sheet}")
+        for row in [data] if isinstance(data, dict) else data:
+            for column, value in row.items():
+                print(f"{column:28} {value}")
+            print()
