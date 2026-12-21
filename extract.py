@@ -209,14 +209,84 @@ def extract_employment(text, candidate_id):
     return employment
 
 
+SKILLS = ["Read", "Write", "Speak", "Understand"]
+LEVELS = ["Excellent", "Good", "Slight"]
+
+
+def center(obj):
+    return (obj["x0"] + obj["x1"]) / 2, (obj["top"] + obj["bottom"]) / 2
+
+
+def is_crossed(box, lines):
+    """A box is checked when a diagonal line is drawn inside it."""
+    return any(abs(line["x1"] - line["x0"]) > 1 and abs(line["bottom"] - line["top"]) > 1
+               and inside(line, (box["x0"] - 1, box["top"] - 1, box["x1"] + 1, box["bottom"] + 1))
+               for line in lines)
+
+
+def extract_languages(pdf_path, candidate_id):
+    """Section 12: one row per language, with the checked level for each skill.
+
+    Checkboxes are drawings, not text. The code finds the small squares,
+    checks whether they are crossed, and uses their position: the column
+    gives the skill and level, the row gives the language.
+    """
+    with pdfplumber.open(pdf_path) as pdf:
+        for page in pdf.pages:
+            words = page.extract_words()
+            starts = [w for w in words if w["text"] == "KNOWLEDGE"]
+            if not starts:
+                continue
+            top = starts[0]["bottom"]
+            bottom = min((w["top"] for w in words if w["text"] == "13." and w["top"] > top), default=page.height)
+
+            # The 12 level titles give the 12 columns, from left to right
+            titles = sorted((w for w in words if w["text"] in LEVELS and top < w["top"] < bottom),
+                            key=lambda w: w["x0"])
+            if len(titles) != len(SKILLS) * len(LEVELS):
+                raise ValueError(f"Expected 12 level titles in section 12, found {len(titles)}")
+            columns = [(center(title)[0], skill, title["text"])
+                       for title, skill in zip(titles, [s for s in SKILLS for _ in LEVELS])]
+            first_column = titles[0]["x0"]
+
+            # Small squares under the titles, grouped by line
+            squares = [box for box in page.rects
+                       if abs(box["width"] - box["height"]) < 1 and 5 < box["width"] < 15
+                       and titles[0]["bottom"] < box["top"] < bottom]
+            lines = {}
+            for box in squares:
+                lines.setdefault(round(box["top"]), []).append(box)
+
+            languages = []
+            for line_top, boxes in sorted(lines.items()):
+                middle = center(boxes[0])[1]
+                name = " ".join(w["text"] for w in words
+                                if w["x1"] < first_column and w["top"] < middle < w["bottom"])
+                if not name:
+                    continue  # empty line on the form
+                row = {"Candidate ID": candidate_id, "Language": name, **{skill: [] for skill in SKILLS}}
+                for box in boxes:
+                    if is_crossed(box, page.lines):
+                        x = center(box)[0]
+                        _, skill, level = min(columns, key=lambda column: abs(column[0] - x))
+                        row[skill].append(level)
+                # One level per skill; several crosses are kept, to be flagged later
+                row.update({skill: ", ".join(row[skill]) for skill in SKILLS})
+                languages.append(row)
+            return languages
+    raise ValueError("Section 12 (languages) not found")
+
+
 def extract(pdf_path):
     """Return everything extracted so far from one form, sheet by sheet."""
     rows = read_rows(pdf_path)
     text = as_text(rows)
     candidate_id = Path(pdf_path).stem  # the file name, until the Excel export numbers the candidates
     candidate = {**extract_identity(text), **extract_open_questions(text), "Source File": Path(pdf_path).name}
+    candidate["Mother Tongue"] = between(text, "Mother tongue:", "LANGUAGE")
     return {
         "Candidates": candidate,
+        "Languages": extract_languages(pdf_path, candidate_id),
         "Education": extract_education(rows, candidate_id),
         "Residence Abroad": extract_residence(rows, candidate_id),
         "Employment": extract_employment(text, candidate_id),

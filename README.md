@@ -42,7 +42,7 @@ python samples.py 1000 data    # 1,000 forms in data/, which is not published
 
 ## Extraction
 
-[`extract.py`](extract.py) reads a form and finds the answers using the printed labels, such as "4. Nationality". It currently extracts identity and contact details (sections 1 to 11), education, residence abroad and employment (sections 13, 14 and 17), and the open questions (sections 15, 16 and 18 to 25).
+[`extract.py`](extract.py) reads a form and finds the answers using the printed labels, such as "4. Nationality". It extracts all 25 sections: identity and contact details, languages, education, residence abroad, employment and the open questions. Language levels are checkboxes, which are drawings rather than text: the code finds the small squares, checks whether they are crossed, and uses their position to know the language, skill and level.
 
 ```
 python extract.py samples/C0001.pdf
@@ -99,7 +99,7 @@ python samples.py 1000 data    # 1 000 formulaires dans data/, qui n'est pas pub
 
 ### Extraction
 
-[`extract.py`](extract.py) lit un formulaire et trouve les réponses grâce aux intitulés imprimés, comme « 4. Nationality ». Pour l'instant, il extrait l'identité et les coordonnées (rubriques 1 à 11), les études, les séjours à l'étranger et les emplois (rubriques 13, 14 et 17), ainsi que les questions ouvertes (rubriques 15, 16 et 18 à 25).
+[`extract.py`](extract.py) lit un formulaire et trouve les réponses grâce aux intitulés imprimés, comme « 4. Nationality ». Il extrait les 25 rubriques : identité et coordonnées, langues, études, séjours à l'étranger, emplois et questions ouvertes. Les niveaux de langue sont des cases à cocher, c'est-à-dire des dessins et non du texte : le code repère les petits carrés, vérifie s'ils contiennent une croix et utilise leur position pour savoir de quelle langue, compétence et niveau il s'agit.
 
 ```
 python extract.py samples/C0001.pdf
