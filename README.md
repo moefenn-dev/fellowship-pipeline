@@ -51,6 +51,16 @@ python -m pytest
 
 The tests compare the extracted values with the expected values in the JSON files.
 
+## Cleaning and validation
+
+[`validate.py`](validate.py) puts dates in one format (`1982-12-07`, or `2007-09` for a month) and lists the answers that look wrong: missing answers, impossible dates, invalid e-mail addresses or phone numbers, periods that end before they start, and languages with no box or several boxes checked.
+
+Wrong answers are never corrected automatically. They are kept as written and reported, so that a person can check them.
+
+```
+python validate.py samples/C0001.pdf
+```
+
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -107,6 +117,16 @@ python -m pytest
 ```
 
 Les tests comparent les valeurs extraites avec les valeurs attendues des fichiers JSON.
+
+### Nettoyage et validation
+
+[`validate.py`](validate.py) met les dates dans un seul format (`1982-12-07`, ou `2007-09` pour un mois) et liste les réponses qui semblent fausses : réponses manquantes, dates impossibles, adresses e-mail ou numéros de téléphone invalides, périodes qui finissent avant de commencer, et langues sans case cochée ou avec plusieurs cases cochées.
+
+Les réponses fausses ne sont jamais corrigées automatiquement. Elles sont gardées telles quelles et signalées, pour qu'une personne les vérifie.
+
+```
+python validate.py samples/C0001.pdf
+```
 
 ### Remerciements
 
