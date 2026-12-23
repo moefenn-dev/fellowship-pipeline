@@ -79,6 +79,16 @@ SHEETS = {
         "Duty Station",
         "Duties",
     ],
+    # Answers to check by hand, found by validate.py
+    "Issues": [
+        "Candidate ID",
+        "Source File",
+        "Sheet",
+        "Excel Row",
+        "Column",
+        "Value",
+        "Problem",
+    ],
 }
 
 

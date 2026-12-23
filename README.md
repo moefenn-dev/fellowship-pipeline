@@ -20,9 +20,9 @@ During my internship with the Internet Governance Forum (IGF), I had more than 1
 
 Real nomination forms contain confidential personal data. None are included here, and no real data appears in the code or the examples. All sample forms use a recreated layout and invented candidates.
 
-## Planned output
+## Output
 
-One Excel workbook with a main sheet (one row per candidate) and separate sheets for the sections that repeat: languages, education, residence abroad and employment. A candidate ID links the sheets.
+One Excel workbook with a main sheet (one row per candidate) and separate sheets for the sections that repeat: languages, education, residence abroad and employment. A candidate ID links the sheets. An `Issues` sheet lists the answers to check by hand.
 
 The columns are defined in [`columns.py`](columns.py). To create an empty workbook with all the sheets and column titles:
 
@@ -61,6 +61,17 @@ Wrong answers are never corrected automatically. They are kept as written and re
 python validate.py samples/C0001.pdf
 ```
 
+## From a folder of forms to Excel
+
+[`pipeline.py`](pipeline.py) runs every step on a whole folder and creates the workbook:
+
+```
+python pipeline.py samples                      # creates output/fellowships.xlsx
+python pipeline.py my_forms output/june.xlsx    # another folder and file name
+```
+
+It reads several forms at the same time. A PDF that cannot be read does not stop the others: it is listed in the `Issues` sheet. For each wrong answer, this sheet gives the exact Excel row to check.
+
 ## Acknowledgements
 
 My internship with the IGF was a fulfilling experience. Thank you to the team for everything I learned, and thank you to my friend and fellow intern.
@@ -87,9 +98,9 @@ Pendant mon stage au Forum sur la gouvernance de l'Internet (IGF), j'avais plus 
 
 Les vrais formulaires contiennent des données personnelles confidentielles. Aucun n'est inclus ici, et aucune donnée réelle n'apparaît dans le code ou les exemples. Tous les formulaires d'exemple utilisent une mise en page recréée et des candidats inventés.
 
-### Résultat prévu
+### Résultat
 
-Un classeur Excel avec une feuille principale (une ligne par candidat) et des feuilles séparées pour les rubriques répétitives : langues, études, séjours à l'étranger et emplois. Un identifiant candidat relie les feuilles.
+Un classeur Excel avec une feuille principale (une ligne par candidat) et des feuilles séparées pour les rubriques répétitives : langues, études, séjours à l'étranger et emplois. Un identifiant candidat relie les feuilles. Une feuille `Issues` liste les réponses à vérifier à la main.
 
 Les colonnes sont définies dans [`columns.py`](columns.py). Pour créer un classeur vide avec toutes les feuilles et les titres de colonnes :
 
@@ -127,6 +138,17 @@ Les réponses fausses ne sont jamais corrigées automatiquement. Elles sont gard
 ```
 python validate.py samples/C0001.pdf
 ```
+
+### D'un dossier de formulaires à Excel
+
+[`pipeline.py`](pipeline.py) lance toutes les étapes sur un dossier entier et crée le classeur :
+
+```
+python pipeline.py samples                      # crée output/fellowships.xlsx
+python pipeline.py my_forms output/june.xlsx    # autre dossier et autre nom de fichier
+```
+
+Il lit plusieurs formulaires en même temps. Un PDF illisible n'arrête pas les autres : il est listé dans la feuille `Issues`. Pour chaque réponse fausse, cette feuille donne la ligne Excel exacte à vérifier.
 
 ### Remerciements
 

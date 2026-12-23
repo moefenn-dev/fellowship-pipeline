@@ -281,7 +281,7 @@ def extract(pdf_path):
     """Return everything extracted so far from one form, sheet by sheet."""
     rows = read_rows(pdf_path)
     text = as_text(rows)
-    candidate_id = Path(pdf_path).stem  # the file name, until the Excel export numbers the candidates
+    candidate_id = Path(pdf_path).stem  # the file name; pipeline.py replaces it with a number
     candidate = {**extract_identity(text), **extract_open_questions(text), "Source File": Path(pdf_path).name}
     candidate["Mother Tongue"] = between(text, "Mother tongue:", "LANGUAGE")
     return {
